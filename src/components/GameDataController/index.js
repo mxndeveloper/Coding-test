@@ -66,7 +66,7 @@ const GameDataController = (props) => {
         };
     }, [])
     useEffect(() => {
-        //continueVauleSet()
+        continueVauleSet()
         if((gameState === GAME_STATE.RUNNING || gameState === GAME_STATE.CRASHED) &&
             !winOnRound && betState && displayValue >= multiplier) {
             setRoundWin(true)
@@ -78,7 +78,7 @@ const GameDataController = (props) => {
     //     currentValue = displayValue
     // }, [displayValue])
     useEffect(() => {
-        //continueVauleSet()
+        continueVauleSet()
         if(currentGameState === GAME_STATE.NONE && gameState === GAME_STATE.RUNNING) {
             if(currentTimeOut !== null){
                 clearInterval(currentTimeOut)
@@ -240,10 +240,10 @@ const GameDataController = (props) => {
                     }
                     break;
                 case "Running":
-                    // if(currentGameState !== GAME_STATE.RUNNING) {
-                    //     startGame();
-                    // }
-                    // valueUpdateUnit = ((serverValue - prevServerValue) * 1.1 / valueUpdateStep)
+                    if(currentGameState !== GAME_STATE.RUNNING) {
+                        startGame();
+                    }
+                    valueUpdateUnit = ((serverValue - prevServerValue) * 1.1 / valueUpdateStep)
                     if(currentGameState === GAME_STATE.RUNNING) {
                         //setGameResult(serverValue);
                         //changeDisplayValue(prevServerValue)

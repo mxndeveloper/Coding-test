@@ -409,32 +409,32 @@ const Chat = (props) => {
                     </div>
                     <div className="talks">
                         {
-                            messages.length > 0 &&
-                            messages.map((message) => {
-                                let messageParts = message.split(' | ');
-                                if(messageParts.length < 3) return <></>    
-                                    let time = messageParts[0];
-                                    let username = messageParts[1];
-                                    let messageText = messageParts[2];
+                            // messages.length > 0 &&
+                            // messages.map((message) => {
+                            //     let messageParts = message.split(' | ');
+                            //     if(messageParts.length < 3) return <></>    
+                            //         let time = messageParts[0];
+                            //         let username = messageParts[1];
+                            //         let messageText = messageParts[2];
                                     
                                     
-                                    let isIncludingUserName = messageText.toLowerCase().includes(userName.toLowerCase()) && logged
+                            //         let isIncludingUserName = messageText.toLowerCase().includes(userName.toLowerCase()) && logged
                                     
-                                    if(messageParts.length>2) {
-                                        return (
-                                            <TalkCell includingUserName={isIncludingUserName} clickUserName={setShowStatsModal} t_time={time} t_name={username} t_content={messageText}/>
-                                        )
-                                    }
-                                }
-                            )
-                            // chatTestData.length > 0 &&
-                            // chatTestData.map((chat, index) => {
-                            //     let isIncludingUserName = "hi".toLowerCase().includes("userName".toLowerCase())
-                            //         return (
-                            //             <TalkCell includingUserName={isIncludingUserName} clickUserName={setShowStatsModal} t_time={chat.time} t_name={chat.username} t_content={chat.messageText}/>
-                            //         )
+                            //         if(messageParts.length>2) {
+                            //             return (
+                            //                 <TalkCell includingUserName={isIncludingUserName} clickUserName={setShowStatsModal} t_time={time} t_name={username} t_content={messageText}/>
+                            //             )
+                            //         }
                             //     }
                             // )
+                            chatTestData.length > 0 &&
+                            chatTestData.map((chat, index) => {
+                                let isIncludingUserName = "hi".toLowerCase().includes("userName".toLowerCase())
+                                    return (
+                                        <TalkCell includingUserName={isIncludingUserName} clickUserName={setShowStatsModal} t_time={chat.time} t_name={chat.username} t_content={chat.messageText}/>
+                                    )
+                                }
+                            )
                         }
                     </div>
                 </div>

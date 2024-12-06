@@ -2,6 +2,10 @@
 
 This project was with the CDBReact Package [CDBReact](https://github.com/Devwares-Team/cdbreact).
 
+## Requirements
+
+Node.js 16.x
+
 ## Install
 
 ```bash
