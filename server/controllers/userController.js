@@ -1,5 +1,5 @@
 const User = require("../models/userModel");
-const Room = require("../models/roomModel");
+//const Room = require("../models/roomModel");
 const bcrypt = require("bcrypt");
 
 module.exports.login = async (req, res, next) => {
