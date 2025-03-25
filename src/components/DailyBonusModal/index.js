@@ -25,42 +25,42 @@ const DailyBonusModal = (props) => {
         minute: "00",
         second: "00"
     })
-    const buttonSoundRef = useRef(null);
     const { active, account } = useWeb3React();  
+
     useEffect(() => {
-        
-    }, [account])
-    useEffect(async () => {
-        mounted = show
-        if(currentTimeOut) {
-            clearTimeout(currentTimeOut)
-        }
-        if(show) {   
-            console.log("~~~~~~ daily bones modal.")         
-            setLoadingData(true)
-            leftSecond = await getTimeLeft()
-            if(leftSecond === false) {
-                setPopUp("Sorry, You can't get daily bonus.")    
-                // onHide()
+        const initFunc = async () => {
+            mounted = show
+            if(currentTimeOut) {
+                clearTimeout(currentTimeOut)
             }
-            else if(leftSecond === "Not logged in!") {
-                setPopUp("Please log in")    
-                //onHide()
-            }
-            else if(Number(leftSecond) === 0) {
-                setHavePlayed(false)
+            if(show) {   
+                console.log("~~~~~~ daily bones modal.")         
+                setLoadingData(true)
+                leftSecond = await getTimeLeft()
+                if(leftSecond === false) {
+                    setPopUp("Sorry, You can't get daily bonus.")    
+                    // onHide()
+                }
+                else if(leftSecond === "Not logged in!") {
+                    setPopUp("Please log in")    
+                    //onHide()
+                }
+                else if(Number(leftSecond) === 0) {
+                    setHavePlayed(false)
+                    setLoadingData(false)
+                }
+                else {
+                    setHavePlayed(true)
+                    currentTimeOut = timeCounter()
+                    setLoadingData(false)
+                }
                 setLoadingData(false)
+                let recentWinData = await getDailyBonusRecentWins()
+                console.log("!!!!!!!!! recent win data: ", recentWinData)
+                setRecentWins(recentWinData)
             }
-            else {
-                setHavePlayed(true)
-                currentTimeOut = timeCounter()
-                setLoadingData(false)
-            }
-            setLoadingData(false)
-            let recentWinData = await getDailyBonusRecentWins()
-            console.log("!!!!!!!!! recent win data: ", recentWinData)
-            setRecentWins(recentWinData)
         }
+        initFunc()
     }, [show])
     const calculateLeftTime = () => {
         let hour = Math.trunc(leftSecond / 3600)

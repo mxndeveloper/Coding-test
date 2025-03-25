@@ -90,94 +90,94 @@ const countries = {
 }
 const chatTestData = [
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "ItsWADUHEK",
+        messageText: "whats going on"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "AMJUDGE1",
+        messageText: "Eddie just got off"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "GlazedPube",
+        messageText: "Twice"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "Ed-Edd-N-Eddy",
+        messageText: "I did it was amazing"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "GlazedPube",
+        messageText: "gl minto"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "phpfuck",
+        messageText: "Mitoni on another run"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "glazedBomber",
+        messageText: "reset"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "NoBitClimber",
+        messageText: "Woow that was close"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "GlazedPube",
+        messageText: "Regather"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "Ed-Edd-N-Eddy",
+        messageText: "Solid hit"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "glazedBomber",
+        messageText: "Bored enough might have to fart into a lighter"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "NoBitClimber",
+        messageText: "Salem"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "HOTCAKE",
+        messageText: "I burnt my butthole"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "Sami1",
+        messageText: "Ouch"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "xMatt",
+        messageText: "My bro did that when we were younger and lit his ass on fire"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "HOTCAKE",
+        messageText: "That’s funny asf"
     },
     {
-        time: "2022-08-28 21:16:32",
-        username: "Luis1",
-        messageText: "Nice to meet you csdafad adsfs arfatfa fg arf"
+        time: "2024-08-28 21:16:32",
+        username: "Clowse",
+        messageText: "You know that shit hurt tho lol"
     }
 ]
 
-const testChat = "2022-08-18 14:12:34 | MM1223 | @ampledrucker congrats on the 1000x<///***br***///>2022-08-22 20:00:20 | Ampeldruecker | gfhn<///***br***///>2022-08-24 12:42:50 | MM1223 | hey !<///***br***///>2022-08-25 08:38:42 | Ampeldruecker | gh<///***br***///>2022-08-25 08:38:44 | Ampeldruecker | vcbcvb<///***br***///>2022-08-25 08:38:50 | Ampeldruecker | weae<///***br***///>2022-08-25 08:38:59 | Ampeldruecker | nbmbnm<///***br***///>2022-08-25 19:27:19 | Ampeldruecker | hi<///***br***///>2022-08-26 07:04:03 | Ampeldruecker | @Ampeldruecker hi<///***br***///>2022-08-26 07:04:24 | Ampeldruecker | @Ampeldruecker how you doing?<///***br***///>2022-08-28 21:16:32 | Ampeldruecker | asd<///***br***///>2022-08-30 21:45:43 | MM1223 | Can\'t wait to play the next round !<///***br***///>2022-08-30 21:46:03 | MM1223 | Let\'s goooo<///***br***///>2022-08-30 21:48:49 | MM1223 | \'\'<///***br***///>2022-08-31 04:24:54 | MYC | @mm1223<///***br***///>2022-08-31 09:05:41 | MM1223 | Let\'s go !<///***br***///>2022-08-31 09:05:50 | MM1223 | This time is MY time !<///***br***///>2022-08-31 09:06:13 | MM1223 | Cant wait to make a Twitch Livestream<///***br***///>2022-08-31 09:06:36 | Ampeldruecker | ^^<///***br***///>2022-08-31 09:11:01 | MM1223 | See we already have a community !<///***br***///>2022-08-31 09:15:47 | Ampeldruecker | true<///***br***///>2022-08-31 09:39:34 | Ampeldruecker |  U\\1f63c <///***br***///>2022-08-31 14:13:05 | MM1223 | yey<///***br***///>2022-08-31 14:13:27 | MM1223 | @myc <///***br***///>2022-08-31 14:24:10 | MYC | cool seems like @mm1223 works<///***br***///>2022-09-02 13:46:09 | Ampeldruecker |  U\\1f600  U\\1f929  U\\1f643  U\\1f642 <///***br***///>2022-09-02 14:05:12 | MYC |  U\\1f600  U\\1f603  U\\1f604 <///***br***///>2022-09-03 07:27:04 | MM1223 | whatsuuuupp@myc<///***br***///>2022-09-03 07:27:25 | MM1223 | whatsup @MYC<///***br***///>2022-09-04 14:17:03 | MYC | all good, nearly there @MM1223<///***br***///>2022-09-06 10:30:23 | MM1223 | Hey !<///***br***///>2022-09-06 10:30:28 | MM1223 | so cool<///***br***///>2022-09-06 10:30:34 | MM1223 | cheers<///***br***///>2022-09-07 08:45:13 | Ampeldruecker | hi<///***br***///>2022-09-15 17:04:47 | MM1223 | hey<///***br***///>2022-09-19 15:22:42 | MYC | Hello Everyone<///***br***///>2022-09-19 15:22:58 | MYC | Hello Everyone<///***br***///>2022-09-21 01:18:42 | poto | sdfwefewfe<///***br***///>2022-09-21 01:18:53 | poto | xvwefdsfxswef<///***br***///>2022-09-21 01:19:00 | poto | hello<///***br***///>2022-09-21 01:19:08 | poto | nice to meet zou<///***br***///>2022-09-21 01:19:21 | poto | what is this_<///***br***///>2022-09-21 01:19:36 | poto | hello<///***br***///>2022-09-21 01:19:46 | poto | i cantä sure<///***br***///>2022-09-21 01:20:04 | poto | who are zou_<///***br***///>2022-09-21 01:33:08 | poto | 1<///***br***///>2022-09-21 01:34:13 | poto | 3<///***br***///>2022-09-21 01:35:59 | poto | whz does it work like this_<///***br***///>2022-09-21 01:39:22 | poto | 1212<///***br***///>2022-09-21 01:42:06 | poto |  U\\1f933  U\\1f4aa <///***br***///>";
-const testStr = ['2022-05-22 20:43:47 | ServerTest | Whats up?', '2022-05-22 20:43:47 | ServerTest | afasd', '2022-05-23 17:34:15 | ServerTest | Hi', '2022-05-23 18:24:18 | test2 | Hi', '2022-05-23 18:24:24 | test2 | afdasfasf', '2022-05-23 20:34:28 | test2 | ', '2022-05-23 20:45:11 | test2 | ', '2022-05-26 11:38:56 | Ampeldruecker | afdasfasf', '2022-05-26 11:51:21 | Ampeldruecker | sd', '2022-05-26 11:51:21 | Ampeldruecker | sd', '']
+const testChat = "2024-08-18 14:12:34 | MM1223 | @ampledrucker congrats on the 1000x<///***br***///>2024-08-22 20:00:20 | Ampeldruecker | gfhn<///***br***///>2024-08-24 12:42:50 | MM1223 | hey !<///***br***///>2024-08-25 08:38:42 | Ampeldruecker | gh<///***br***///>2024-08-25 08:38:44 | Ampeldruecker | vcbcvb<///***br***///>2024-08-25 08:38:50 | Ampeldruecker | weae<///***br***///>2024-08-25 08:38:59 | Ampeldruecker | nbmbnm<///***br***///>2024-08-25 19:27:19 | Ampeldruecker | hi<///***br***///>2024-08-26 07:04:03 | Ampeldruecker | @Ampeldruecker hi<///***br***///>2024-08-26 07:04:24 | Ampeldruecker | @Ampeldruecker how you doing?<///***br***///>2024-08-28 21:16:32 | Ampeldruecker | asd<///***br***///>2024-08-30 21:45:43 | MM1223 | Can\'t wait to play the next round !<///***br***///>2024-08-30 21:46:03 | MM1223 | Let\'s goooo<///***br***///>2024-08-30 21:48:49 | MM1223 | \'\'<///***br***///>2024-08-31 04:24:54 | MYC | @mm1223<///***br***///>2024-08-31 09:05:41 | MM1223 | Let\'s go !<///***br***///>2024-08-31 09:05:50 | MM1223 | This time is MY time !<///***br***///>2024-08-31 09:06:13 | MM1223 | Cant wait to make a Twitch Livestream<///***br***///>2024-08-31 09:06:36 | Ampeldruecker | ^^<///***br***///>2024-08-31 09:11:01 | MM1223 | See we already have a community !<///***br***///>2024-08-31 09:15:47 | Ampeldruecker | true<///***br***///>2024-08-31 09:39:34 | Ampeldruecker |  U\\1f63c <///***br***///>2024-08-31 14:13:05 | MM1223 | yey<///***br***///>2024-08-31 14:13:27 | MM1223 | @myc <///***br***///>2024-08-31 14:24:10 | MYC | cool seems like @mm1223 works<///***br***///>2024-09-02 13:46:09 | Ampeldruecker |  U\\1f600  U\\1f929  U\\1f643  U\\1f642 <///***br***///>2024-09-02 14:05:12 | MYC |  U\\1f600  U\\1f603  U\\1f604 <///***br***///>2024-09-03 07:27:04 | MM1223 | whatsuuuupp@myc<///***br***///>2024-09-03 07:27:25 | MM1223 | whatsup @MYC<///***br***///>2024-09-04 14:17:03 | MYC | all good, nearly there @MM1223<///***br***///>2024-09-06 10:30:23 | MM1223 | Hey !<///***br***///>2024-09-06 10:30:28 | MM1223 | so cool<///***br***///>2024-09-06 10:30:34 | MM1223 | cheers<///***br***///>2024-09-07 08:45:13 | Ampeldruecker | hi<///***br***///>2024-09-15 17:04:47 | MM1223 | hey<///***br***///>2024-09-19 15:22:42 | MYC | Hello Everyone<///***br***///>2024-09-19 15:22:58 | MYC | Hello Everyone<///***br***///>2024-09-21 01:18:42 | poto | sdfwefewfe<///***br***///>2024-09-21 01:18:53 | poto | xvwefdsfxswef<///***br***///>2024-09-21 01:19:00 | poto | hello<///***br***///>2024-09-21 01:19:08 | poto | nice to meet zou<///***br***///>2024-09-21 01:19:21 | poto | what is this_<///***br***///>2024-09-21 01:19:36 | poto | hello<///***br***///>2024-09-21 01:19:46 | poto | i cantä sure<///***br***///>2024-09-21 01:20:04 | poto | who are zou_<///***br***///>2024-09-21 01:33:08 | poto | 1<///***br***///>2024-09-21 01:34:13 | poto | 3<///***br***///>2024-09-21 01:35:59 | poto | whz does it work like this_<///***br***///>2024-09-21 01:39:22 | poto | 1212<///***br***///>2024-09-21 01:42:06 | poto |  U\\1f933  U\\1f4aa <///***br***///>";
+const testStr = ['2024-05-22 20:43:47 | ServerTest | Whats up?', '2024-05-22 20:43:47 | ServerTest | afasd', '2024-05-23 17:34:15 | ServerTest | Hi', '2024-05-23 18:24:18 | test2 | Hi', '2024-05-23 18:24:24 | test2 | afdasfasf', '2024-05-23 20:34:28 | test2 | ', '2024-05-23 20:45:11 | test2 | ', '2024-05-26 11:38:56 | Ampeldruecker | afdasfasf', '2024-05-26 11:51:21 | Ampeldruecker | sd', '2024-05-26 11:51:21 | Ampeldruecker | sd', '']
 
 const Chat = (props) => {
     const { userName, logged, maxCredits, showSelectWalletModal, friends, removeFriend } = props;

@@ -11,8 +11,6 @@ import './index.scss';
 import {changeCurrentPage, deposit} from '../../actions/userActions'
 import {setPopUp, getGameCoins} from "../../actions/gameActions";
 
-import { withRouter } from "react-router-dom";
-
 const testCoins = [
     {
         tokenName: "asdf",
@@ -90,10 +88,10 @@ const DepositModal = (props) => {
             const signer = getSigner();
             let tx;
             if (selectedCoin.tokenAddress === 'BNBAddress') {
-                tx = await signer.sendTransaction({to: DEPOSIT_WALLET_ADDRESS, value: ethers.utils.parseEther(tokenAmount.value.toString())});
+                tx = await signer.sendTransaction({to: DEPOSIT_WALLET_ADDRESS, value: ethers.parseEther(tokenAmount.value.toString())});
             } else {
                 const tokenContract = getTokenContract(selectedCoin.tokenAddress);
-                tx = await tokenContract.transfer(DEPOSIT_WALLET_ADDRESS, ethers.utils.parseEther(tokenAmount.value.toString()));
+                tx = await tokenContract.transfer(DEPOSIT_WALLET_ADDRESS, ethers.parseEther(tokenAmount.value.toString()));
             }
             const res = await tx.wait();
             console.log(tx);
@@ -133,42 +131,47 @@ const DepositModal = (props) => {
             error: err
         })
     }
-    useEffect(async () => {
+    useEffect(() => {
         getGameCoins()
     }, []);
-    useEffect(async () => {
-        
-        const gasFee = await getGasFee()
-        setGasFee(gasFee)
+    useEffect(() => {
+        const initFunc = async () => {
+            const gasFee = await getGasFee()
+            setGasFee(gasFee)
+        }
+        initFunc()
     }, [show]);
-    useEffect(async () => {
+    useEffect(() => {
         const _avaliableValue = Math.max(balance - gasFee, 0)
         setAvailableAmount(_avaliableValue)
     }, [balance, gasFee]);
-    useEffect(async () => {
+    useEffect(() => {
         if(coins.length > 0) {
             setSelectedCoin(coins[0])
         }
     }, [coins]);
-    useEffect(async () => {
-        if (account) {
-            try {
-                let newBalance = await getBalance(account, selectedCoin.tokenAddress);
-                setBalance(newBalance);
-            } catch (error) {
-                console.log(error);
+    useEffect(() => {
+        const initFunc = async () => {
+            if (account) {
+                try {
+                    let newBalance = await getBalance(account, selectedCoin.tokenAddress);
+                    setBalance(newBalance);
+                } catch (error) {
+                    console.log(error);
+                }
             }
         }
+        initFunc()
     }, [selectedCoin, account]);
     
-    useEffect(async () => {
+    useEffect(() => {
         setShowResult(false);
         setTokenAmount({
             value: 0,
             error: null
         })
     }, [show]);
-    useEffect(async () => {
+    useEffect(() => {
         validateAmountSet(tokenAmount.value)
     }, [balance]);
 
@@ -305,5 +308,5 @@ const mapStateToProps  = (state) => (
         coins: state.betGameData.coins
     }
 )
-export default withRouter(connect(mapStateToProps, {changeCurrentPage, getGameCoins})(DepositModal))
+export default connect(mapStateToProps, {changeCurrentPage, getGameCoins})(DepositModal)
 //https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png

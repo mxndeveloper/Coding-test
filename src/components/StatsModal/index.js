@@ -1,6 +1,6 @@
 import { Modal } from "react-bootstrap";
 import { useEffect, useState } from "react";
-import ReactApexChart from "react-apexcharts";
+//import ReactApexChart from "react-apexcharts";
 import {Tab, Nav} from 'react-bootstrap';
 import './index.scss';
 

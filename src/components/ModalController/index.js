@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import {connect} from 'react-redux'
-import { withRouter } from 'react-router-dom';
 
 import { hideBankRollModal, hideWithdrawModal, hideSelectWalletModal,
   hideSelectNetworkModal, hideLoginModal, hideStatsModal, hideWheelPrizeSpinModal,
@@ -94,7 +93,7 @@ const mapStateToProps  = (state) => (
   }
 )
 
-export default withRouter(connect(mapStateToProps, { hideResetPasswordModal, hideLoginModal, 
+export default connect(mapStateToProps, { hideResetPasswordModal, hideLoginModal, 
   hideStatsModal, hideLeaderboardModal, hideHelpModal, hideSelectWalletModal, hideWheelPrizeWinModal,
   hideBankRollModal, hideWithdrawModal,  hideDailyBonusModal, hideDepositModal, hideWheelPrizeSpinModal,
-  hideSelectNetworkModal, hideHelpDetailModal, hideHisotyModal, hideForgotPasswordModal, hideTxSignModal })(ModalController))
+  hideSelectNetworkModal, hideHelpDetailModal, hideHisotyModal, hideForgotPasswordModal, hideTxSignModal })(ModalController)

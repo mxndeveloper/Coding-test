@@ -1,4 +1,4 @@
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link } from "react-router";
 import { CDBSidebarMenuItem } from "cdbreact";
 import "./Cell.scss";
 

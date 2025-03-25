@@ -43,14 +43,11 @@ $scale-var: 1600 / 2560;
             width: 100%;
             height: 100%;
             
-            scrollbar-width: thin;
-            
         }
     }
     .talks {
         height: calc(100% - 37px);
         overflow: auto;
-        scrollbar-width: thin;
         display: flex;
         flex-direction: column-reverse;
         padding: 0px;

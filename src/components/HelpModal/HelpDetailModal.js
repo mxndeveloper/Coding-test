@@ -16,9 +16,7 @@ const searchData = [
 ];
 const HelpDetailModal = (props) => {
     const { show, onHide, helpDetailData, showHelpModal } = props;
-    useEffect(async () => {
-    
-    }, []);
+
     const clickBackBtn = () => {
         showHelpModal()
         onHide()

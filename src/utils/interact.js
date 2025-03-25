@@ -156,14 +156,14 @@ export const getCurrentChainID = async () => {
   }
 }
 export const getSigner = () => {
-  const provider = new ethers.providers.Web3Provider(window.ethereum);
+  const provider = new ethers.BrowserProvider(window.ethereum);
   const signer = provider.getSigner();
 
   return signer;
 }
 
 export const getTokenContract = (tokenAddress) => {
-  const provider = new ethers.providers.Web3Provider(window.ethereum);
+  const provider = new ethers.BrowserProvider(window.ethereum);
   const signer = provider.getSigner();
 
   const contractABI = require("../constants/tokenABI.json");
@@ -173,16 +173,17 @@ export const getTokenContract = (tokenAddress) => {
 }
 
 export const getGasFee = async () => {
-  const provider = new ethers.providers.Web3Provider(window.ethereum);
-  const gasPrice = await provider.getGasPrice()
+  const provider = new ethers.BrowserProvider(window.ethereum);
+  const feeData = await provider.getFeeData()
+  const gasPrice = feeData.gasPrice
   console.log(gasPrice)
-  const gasPriceEth = Web3.utils.fromWei(gasPrice._hex, 'ether')
+  const gasPriceEth = Web3.utils.fromWei(gasPrice, 'ether')
   const gasFee = gasPriceEth * 210000;
   return gasFee;
 }
 
 export const getBalance = async (address, tokenAddress) => {
-  const provider = new ethers.providers.Web3Provider(window.ethereum);
+  const provider = new ethers.BrowserProvider(window.ethereum);
   const signer = provider.getSigner();
 
   let balance;
@@ -195,5 +196,5 @@ export const getBalance = async (address, tokenAddress) => {
     balance = await contract.balanceOf(address);
   }
 
-  return ethers.utils.formatEther(balance);
+  return ethers.formatEther(balance);
 }

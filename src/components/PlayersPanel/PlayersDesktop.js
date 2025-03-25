@@ -8,225 +8,183 @@ import {GAME_STATE} from '../../utils/types'
 
 const testData = [
     {
-        username: "fwewfeweff",
+        username: "Pleaseloveme",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "SNP7",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "1576746",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "kaito9791",
         amount: 1,
         multiplier: "141",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "riksawa",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "cintya",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "yurimaru123",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "koshiozaki",
         amount: 1,
         multiplier: "141",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "hapylife",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "RAMA1985",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "R7B",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "fungi",
         amount: 1,
         multiplier: "141",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "vim95",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "LK25",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "Success5000",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "Kopk",
         amount: 1,
         multiplier: "141",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "KG67",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "xxxxxcode",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "ABCDSh",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "Onechancer",
         amount: 1,
         multiplier: "141",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "1628",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "Uyen",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "Rnrnl",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "sdfaq",
         amount: 1,
         multiplier: "141",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "A12345",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "TheKeysInc",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "TTT31",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "dtdxong",
         amount: 1,
         multiplier: "141",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "ContraryMan",
         amount: 1,
         multiplier: "2",
         gameResult: "23"
     },
     {
-        username: "fwewfeweff",
+        username: "bill33",
         amount: 1,
         multiplier: "2",
-        gameResult: "23"
-    },
-    {
-        username: "fwewfeweff",
-        amount: 1,
-        multiplier: "2",
-        gameResult: "23"
-    },
-    {
-        username: "fwewfeweff",
-        amount: 1,
-        multiplier: "141",
-        gameResult: "23"
-    },
-    {
-        username: "fwewfeweff",
-        amount: 1,
-        multiplier: "2",
-        gameResult: "23"
-    },
-    {
-        username: "fwewfeweff",
-        amount: 1,
-        multiplier: "2",
-        gameResult: "23"
-    },
-    {
-        username: "fwewfeweff",
-        amount: 1,
-        multiplier: "2",
-        gameResult: "23"
-    },
-    {
-        username: "fwewfeweff",
-        amount: 1,
-        multiplier: "141",
-        gameResult: "23"
-    },
-    {
-        username: "fwewfeweff",
-        amount: 1,
-        multiplier: "0",
         gameResult: "23"
     }
 ]
@@ -308,24 +266,24 @@ const PlayersDesktop = (props) => {
                                 <th className="h-payout">Payout</th>
                             </tr>
                             {
-                                displayBets.length > 0 &&
-                                displayBets.map((data, index) => 
-                                    index < 50 ?
-                                        <PlayerCell key={data.username} p_address="" p_name={data.username} 
-                                            wager={data.amount} mulitplayer={data.multiplier} 
-                                            payout="+2.50 BNB"
-                                            pay_type="bnb1"/>
-                                    :    <></>
-                                )
-                                // testData.length > 0 &&
-                                // testData.map((data, index) => 
+                                // displayBets.length > 0 &&
+                                // displayBets.map((data, index) => 
                                 //     index < 50 ?
-                                //         <PlayerCell key="data.username" p_address="" p_name={data.username} 
+                                //         <PlayerCell key={data.username} p_address="" p_name={data.username} 
                                 //             wager={data.amount} mulitplayer={data.multiplier} 
                                 //             payout="+2.50 BNB"
                                 //             pay_type="bnb1"/>
                                 //     :    <></>
                                 // )
+                                testData.length > 0 &&
+                                testData.map((data, index) => 
+                                    index < 50 ?
+                                        <PlayerCell key="data.username" p_address="" p_name={data.username} 
+                                            wager={data.amount} mulitplayer={data.multiplier} 
+                                            payout="+2.50 BNB"
+                                            pay_type="bnb1"/>
+                                    :    <></>
+                                )
                             }
                         </table>
                     </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 
-import ReactApexChart from 'react-apexcharts';
+//import ReactApexChart from 'react-apexcharts';
 import {connect} from 'react-redux'
 
 

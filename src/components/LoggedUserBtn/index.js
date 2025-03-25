@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { FiLogOut } from 'react-icons/fi';
 import { useWeb3React } from "@web3-react/core";
-import { withRouter } from "react-router-dom";
 
 import "./index.scss";
 
@@ -39,7 +38,7 @@ const LoggedUserBtn = (props) => {
   };
 
   const clickLogoutBtn = () => {
-    deactivate()
+    //deactivate()
 
     history.push('/play')
     // Redirect to logout.php
@@ -72,4 +71,4 @@ const LoggedUserBtn = (props) => {
   );
 };
 
-export default withRouter(LoggedUserBtn);
+export default LoggedUserBtn;

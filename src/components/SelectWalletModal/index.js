@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Modal } from "react-bootstrap";
 import { InjectedConnector } from '@web3-react/injected-connector';
 import { WalletConnectConnector } from "@web3-react/walletconnect-connector";
-import { useHistory } from "react-router-dom";
 import './index.scss';
 import { changeNetwork, getCurrentChainID } from '../../utils/interact';
 import {connect} from 'react-redux'
@@ -62,16 +61,16 @@ const SelectWalletModal = (props) => {
     const [displayMetamaskBrowserModal, setDisplayMetamaskBrowserModal] = useState(false)
     const [displayTrustWalletBrowserModal, setDisplayTrustWalletBrowserModal] = useState(false)
     const [curLocation, setCurLocation] = useState("")
-    const history = useHistory();
-    useEffect(async () => {
 
-    }, [])
-    useEffect(async () => {
-        if(show) {
-            setIsMobile(detectMob());
-            setSelectedNetwork(NETWORKS.NONE);
-            setSelectedWallet(WALLETS.NONE);
-        }        
+    useEffect(() => {
+        const initFunc = async () => {
+            if(show) {
+                setIsMobile(detectMob());
+                setSelectedNetwork(NETWORKS.NONE);
+                setSelectedWallet(WALLETS.NONE);
+            } 
+        }      
+        initFunc() 
     }, [show])
 
     const clickMetamaskBtn = async () => {

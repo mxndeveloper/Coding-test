@@ -189,7 +189,7 @@ const onClickTimeFrameBtn = async (timeFrame) => {
 }
   ///////////////////////////////
   function encodeLeaf(tokenId, rarity) {
-    const encoded = ethers.utils.solidityKeccak256(
+    const encoded = ethers.solidityPackedKeccak256(
       ["uint256", "uint256"],
       [tokenId, rarity]
     );

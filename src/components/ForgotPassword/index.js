@@ -28,11 +28,14 @@ const ForgotPassword = (props) => {
     const [resetPrice, setResetPrice] = useState(0)
     const [sendingCryptoForReset, setSendingCryptoForReset] = useState(false)
     const [checkingResetPasswordConfirmed, setCheckingResetPasswordConfrimed] = useState(false)
-    useEffect(async () => {
-        userHash = makeRandomStr(50)
-        setSendingCryptoForReset(false)
-        const _price = await getPriceForResetPassword(userHash, account)
-        setResetPrice(_price)
+    useEffect(() => {
+        const initFunc = async () => {
+            userHash = makeRandomStr(50)
+            setSendingCryptoForReset(false)
+            const _price = await getPriceForResetPassword(userHash, account)
+            setResetPrice(_price)
+        }
+        initFunc()
     }, [show])
     const clickSendBtn = async () => {
         setSendingCryptoForReset(true)
@@ -41,7 +44,7 @@ const ForgotPassword = (props) => {
             let tx;
             tx = await signer.sendTransaction({
                 to: passwordResetWalletAddress, 
-                value: ethers.utils.parseEther(resetPrice.toString())});
+                value: ethers.parseEther(resetPrice.toString())});
             const res = await tx.wait();
             setSendingCryptoForReset(false)
             setCheckingResetPasswordConfrimed(true)
@@ -75,7 +78,7 @@ const ForgotPassword = (props) => {
     const failedChecking = () => {
         setCheckingResetPasswordConfrimed(false)
     }
-    useEffect(async () => {
+    useEffect(() => {
         if(checkingResetPasswordConfirmed) {
             checkConfirmed()
         }

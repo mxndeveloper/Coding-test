@@ -1,5 +1,5 @@
 import React, { useState, Fragment } from "react";
-import { Route, Redirect, useLocation } from "react-router-dom";
+import { Route, Navigate, useLocation, Routes, BrowserRouter } from "react-router";
 import { Helmet } from 'react-helmet'
 import Cookies from 'universal-cookie';
 
@@ -25,7 +25,7 @@ import './Route.scss';
 import 'mdbreact/dist/css/mdb.css';
 import 'mdb-react-ui-kit/dist/css/mdb.min.css'
 
-const Routes = (props) => {
+const RoutesManager = (props) => {
   const {popup, setPopUp} = props
   const [pageData, setPageData] = useState(titleDescriptions.play)
   const cookies = new Cookies();
@@ -44,29 +44,32 @@ const Routes = (props) => {
     }
   }, [popup]);
   const location = useLocation();
-  useEffect(async () => {
-    //setCurrentPage(location.pathname)
-    if(location.pathname.toLowerCase().includes("play")){
-      setPageData(titleDescriptions.play)
+  useEffect(() => {
+    const initFunc = async () => {
+      //setCurrentPage(location.pathname)
+      if(location.pathname.toLowerCase().includes("play")){
+        setPageData(titleDescriptions.play)
+      }
+      else if(location.pathname.toLowerCase().includes("transaction-history")){
+        setPageData(titleDescriptions.transactionHistory)
+      }
+      else if(location.pathname.toLowerCase().includes("tak-stak")){
+        setPageData(titleDescriptions.takStaking)
+      }
+      else if(location.pathname.toLowerCase().includes("monkey-earning")){
+        setPageData(titleDescriptions.monkeyEarnings)
+      }
+      else if(location.pathname.toLowerCase().includes("bookearning")){
+        setPageData(titleDescriptions.comicsEarnings)
+      }
+      const url = new URL(window.location.href);
+      const refCode = url.searchParams.get("refCode");
+      if(refCode) {
+        setRefCookie(refCode)
+        await sendReferralCode(refCode)
+      }
     }
-    else if(location.pathname.toLowerCase().includes("transaction-history")){
-      setPageData(titleDescriptions.transactionHistory)
-    }
-    else if(location.pathname.toLowerCase().includes("tak-stak")){
-      setPageData(titleDescriptions.takStaking)
-    }
-    else if(location.pathname.toLowerCase().includes("monkey-earning")){
-      setPageData(titleDescriptions.monkeyEarnings)
-    }
-    else if(location.pathname.toLowerCase().includes("bookearning")){
-      setPageData(titleDescriptions.comicsEarnings)
-    }
-    const url = new URL(window.location.href);
-    const refCode = url.searchParams.get("refCode");
-    if(refCode) {
-      setRefCookie(refCode)
-      await sendReferralCode(refCode)
-    }
+    initFunc()
   }, [location]);
   const setRefCookie = (refCode) => {
     let d = new Date();
@@ -91,15 +94,15 @@ const Routes = (props) => {
                 overflowY: "scroll",
               }}
             >
-
-              <Route exact path="/"><Redirect to="/play"/></Route>
-              <Route path="/play" render={() => <Play /> } />
-              <Route path="/transaction-history" render={() => <TransactionHistory /> } />
-              <Route path="/tak-stak" render={() => <TakStaking /> } />
-              <Route path="/monkey-earning" render={() => <MonkeyEarning /> } />
-              <Route path="/bookearning" render={() => <ComicBookearnings /> } />
-              <Route path="/referral" render={() => <Referral /> } />
-              
+                <Routes>
+                  <Route exact path="/" element={ <Navigate to="/play"/> } />
+                  <Route path="/play" element={ <Play /> } />
+                  <Route path="/transaction-history" element={ <TransactionHistory /> } />
+                  <Route path="/tak-stak" element={ <TakStaking /> } />
+                  <Route path="/monkey-earning" element={ <MonkeyEarning /> } />
+                  <Route path="/bookearning" element={ <ComicBookearnings /> } />
+                  <Route path="/referral" element={ <Referral /> } />
+                </Routes>
           </div>
         </div>
         
@@ -111,4 +114,4 @@ const mapStateToProps  = (state) => (
     popup: state.betGameData.popup
   }
 )
-export default connect(mapStateToProps, {setPopUp})(Routes)
+export default connect(mapStateToProps, {setPopUp})(RoutesManager)

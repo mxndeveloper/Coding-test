@@ -11,8 +11,6 @@ import {changeCurrentPage, getWithdrawableAmount} from '../../actions/userAction
 import {getMaxCredits} from '../../actions/betActions'
 import {setPopUp, getGameCoins} from "../../actions/gameActions";
 
-import { withRouter } from "react-router-dom";
-
 const WithdrawModal = (props) => {
     const { show, onHide, walletAddress, history, getMaxCredits, changeCurrentPage, getGameCoins, coins, maxCredits } = props;
     const [selectedCoin, setSelectedCoin] = useState({
@@ -97,42 +95,48 @@ const WithdrawModal = (props) => {
             error: err
         })
     }
-    useEffect(async () => {
+    useEffect(() => {
         getGameCoins();
         setWithdrawAmount(0);
     }, []);
-    useEffect(async () => {
-        if(show) {
-            const gasFee = await getGasFee()
-            setGasFee(gasFee)
-            const _withdrawableAmount = await getWithdrawableAmount()
-            setWithdrawableAmount(_withdrawableAmount)
+    useEffect(() => {
+        const initFunc = async () => {
+            if(show) {
+                const gasFee = await getGasFee()
+                setGasFee(gasFee)
+                const _withdrawableAmount = await getWithdrawableAmount()
+                setWithdrawableAmount(_withdrawableAmount)
+            }
         }
+        initFunc()
     }, [show]);
-    useEffect(async () => {
+    useEffect(() => {
         const _avaliableValue = Math.max(balance - gasFee, 0)
         setAvailableAmount(_avaliableValue)
     }, [balance, gasFee]);
     
-    useEffect(async () => {
-        if (walletAddress) {
-            try {
-                let newBalance = await getBalance(walletAddress, selectedCoin.tokenAddress);
-                setBalance(newBalance);
-            } catch (error) {
-                console.log(error);
+    useEffect(() => {
+        const initFunc = async () => {
+            if (walletAddress) {
+                try {
+                    let newBalance = await getBalance(walletAddress, selectedCoin.tokenAddress);
+                    setBalance(newBalance);
+                } catch (error) {
+                    console.log(error);
+                }
             }
         }
+        initFunc()
     }, [selectedCoin, walletAddress]);
     
-    useEffect(async () => {
+    useEffect(() => {
         setShowResult(false);
         setTokenAmount({
             value: 0,
             error: null
         })
     }, [show]);
-    useEffect(async () => {
+    useEffect(() => {
         validateAmountSet(tokenAmount.value)
     }, [balance]);
 
@@ -253,4 +257,4 @@ const mapStateToProps  = (state) => (
         maxCredits: state.betData.maxCredits
     }
 )
-export default withRouter(connect(mapStateToProps, {changeCurrentPage, getMaxCredits, getGameCoins})(WithdrawModal))
+export default connect(mapStateToProps, {changeCurrentPage, getMaxCredits, getGameCoins})(WithdrawModal)

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import {connect} from 'react-redux'
-import { withRouter, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { useWeb3React } from "@web3-react/core";
 import { InjectedConnector } from '@web3-react/injected-connector';
 import getBrowserFingerprint from 'get-browser-fingerprint';
@@ -15,33 +15,36 @@ const AccountManager = (props) => {
     const { active, account, library, chainId, connector, activate, deactivate } = useWeb3React(); 
     const [curLocation, setCurlocation] = useState("none")   
     const location = useLocation()
-    useEffect(async () => {
-      const _fingerprint = getBrowserFingerprint();
-      console.log("hello, fingerprint: ", _fingerprint);
-      setFingerPrinter(_fingerprint)
+    useEffect(() => {
+      const initFunc = async () => {
+        const _fingerprint = getBrowserFingerprint();
+        console.log("hello, fingerprint: ", _fingerprint);
+        setFingerPrinter(_fingerprint)
 
-      const serverPublicKey = await getPublicKey();
-      if(serverPublicKey === "Not logged in") {
-        deactivate()
+        const serverPublicKey = await getPublicKey();
+        if(serverPublicKey === "Not logged in") {
+          //deactivate()
+        }
+        else {
+          const injectedConnector = new InjectedConnector({
+            supportedChainIds: [1, 4, 56]
+          })
+          injectedConnector
+          .isAuthorized()
+          .then((isAuthorized) => {
+            if(isAuthorized) {
+              console.log("~~~~~wallet is alrady connected.")
+              activate(injectedConnector, async (error) => {
+                console.log(error);
+              });
+            }
+          })
+          .catch((error) => {
+            console.log(error);
+          })
+        }
       }
-      else {
-        const injectedConnector = new InjectedConnector({
-          supportedChainIds: [1, 4, 56]
-        })
-        injectedConnector
-        .isAuthorized()
-        .then((isAuthorized) => {
-          if(isAuthorized) {
-            console.log("~~~~~wallet is alrady connected.")
-            activate(injectedConnector, async (error) => {
-              console.log(error);
-            });
-          }
-        })
-        .catch((error) => {
-          console.log(error);
-        })
-      }
+      initFunc()
     }, [])
     useEffect(() => {
       if(location.search.includes("?")) {
@@ -58,8 +61,9 @@ const AccountManager = (props) => {
       }
     
     }, [location])
-    useEffect(async () => {
-      if (account && account !== "") {
+    useEffect(() => {
+      const initFunc = async () => {
+        if (account && account !== "") {
           if(currentChainId !== useChainData.chainId) {
               const walletResponse = await changeNetwork(useChainData);
           }
@@ -85,12 +89,10 @@ const AccountManager = (props) => {
       else {
           setPopUp("Click the “Wallet Icon” to connect your crypto wallet");
       }
-  }, [account]);
-  useEffect(() => {
-    if(signed) {
-      
     }
-  }, [signed]);
+    initFunc()
+  }, [account]);
+
     return (
         <>
             <div className="account-manager">
@@ -111,4 +113,4 @@ const mapStateToProps  = (state) => (
   }
 )
 
-export default withRouter(connect(mapStateToProps, {logout, getRegisteredState, loginSuccessAction, showTxSignModal, setFingerPrinter, showLoginModal })(AccountManager))
+export default connect(mapStateToProps, {logout, getRegisteredState, loginSuccessAction, showTxSignModal, setFingerPrinter, showLoginModal })(AccountManager)

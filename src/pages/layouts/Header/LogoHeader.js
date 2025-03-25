@@ -1,5 +1,4 @@
 import React from 'react';
-import { withRouter } from "react-router-dom";
 import Logo from '../../../assets/images/mooncrash_logo.png';
 
 const LogoHeader = (props) => {
@@ -16,4 +15,4 @@ const LogoHeader = (props) => {
     )
 }
 
-export default withRouter(LogoHeader);
+export default LogoHeader

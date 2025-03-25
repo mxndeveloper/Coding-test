@@ -333,7 +333,7 @@ const ManualBet = (props) => {
         [gameState],
     );
     useEffect(
-        async () => {
+        () => {
             if(isStopingBet) {
                 setPlayerButtonStyle({disableBtn: true, btnIcon: rocketIcon, buttonName: "CASHING OUT…", buttonNameSuffix: "", btnClassName: "disable-stop opacity", btnAction: ()=>{}})
             }

@@ -1,5 +1,6 @@
 import React, {useEffect} from 'react';
-import Routes from './Routes';
+import { BrowserRouter } from "react-router";
+import RoutesManager from './RoutesManager.js';
 import './App.css';
 import './base.scss';
 import './assets/font/Nurom-Bold.ttf';
@@ -9,8 +10,7 @@ import store from './store'
 import { useState } from "react";
 import {Provider} from 'react-redux';
 import { Web3ReactProvider } from '@web3-react/core'
-import { Web3Provider } from "@ethersproject/providers";
-import { BrowserRouter } from "react-router-dom";
+import { Web3Provider } from '@ethersproject/providers'
 import Favicon from 'react-favicon'
 
 import desktopFavicon from './assets/images/favicons/desktop.png'; 
@@ -18,20 +18,29 @@ import mobileFavicon from './assets/images/favicons/mobile.png';
 import AccountManager from './components/AccountManager'
 import ModalController from './components/ModalController'
 
+import { coinbaseWallet, hooks as coinbaseWalletHooks } from './utils/connectors/coinbaseWallet.ts'
+import { hooks as metaMaskHooks, metaMask } from './utils/connectors/metaMask.ts'
+import { hooks as networkHooks, network } from './utils/connectors/network.ts'
+import { hooks as walletConnectHooks, walletConnect } from './utils/connectors/walletConnect.ts'
+import { hooks as walletConnectV2Hooks, walletConnectV2 } from './utils/connectors/walletConnectV2.ts'
+
 //import DailyBonusPopup from './components/DailyBonusPopup'
 import { detectMob } from './utils/globalActions';
 import axios from 'axios';
 import {serverUrl} from './utils/constant'
 
+const connectors = [
+  [metaMask, metaMaskHooks],
+  [walletConnect, walletConnectHooks],
+  [walletConnectV2, walletConnectV2Hooks],
+  [coinbaseWallet, coinbaseWalletHooks],
+  [network, networkHooks],
+]
+
 /* axios defaults */
 axios.defaults.withCredentials = true;
 axios.defaults.crossDomain = true;
 axios.defaults.baseURL = serverUrl;
-
-
-function getLibrary(provider) {
-  return new Web3Provider(provider);
-}
 
 function App() {
   document.title = "Mooning Monkey"
@@ -56,9 +65,9 @@ function App() {
       
       <Provider store={store}>
         
-          <Web3ReactProvider getLibrary={getLibrary}>
+          <Web3ReactProvider connectors={connectors}>
             <BrowserRouter>
-              <Routes/>
+              <RoutesManager/>
               <AccountManager/>
               <ModalController/>
             </BrowserRouter>

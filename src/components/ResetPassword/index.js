@@ -19,7 +19,7 @@ const ResetPassword = (props) => {
         password: false,
         confirmPassword: false
     })
-    useEffect(async () => {
+    useEffect(() => {
         setUserData({
             password: "",
             confirmPassword: ""

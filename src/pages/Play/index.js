@@ -17,7 +17,9 @@ const Play = (props) => {
   const {changeUseChainData} = props;
   const testMode = false;
   const isDesktop = useMediaQuery({ query: '(min-width: 800px)' })
+  console.log("play page")
   useEffect(() => {
+    console.log("play page")
     changeUseChainData(bscChainData)
   },[]);
   return (

@@ -46,11 +46,14 @@ const StakingHistoryModal = (props) => {
         [historyData, displayCount],
     );
     useEffect(
-        async () => {
-            if(show) {
-                const _historyData = await getStakingRewards('ALL', userName)
-                setHistoryData(_historyData)
+        () => {
+            const initFunc = async () => {
+                if(show) {
+                    const _historyData = await getStakingRewards('ALL', userName)
+                    setHistoryData(_historyData)
+                }
             }
+            initFunc()
         },
         [show],
     );

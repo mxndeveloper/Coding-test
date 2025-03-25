@@ -6,7 +6,7 @@ const MetamaskBrowserModal = (props) => {
     const { show, onHide } = props;
     const [buttonText, setButtonText] = useState("Copy URL")
 
-    useEffect(async () => {
+    useEffect(() => {
         setButtonText("Copy URL")
     }, [show])
     

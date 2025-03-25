@@ -186,6 +186,7 @@ $scale-var: 1600 / 2560;
 		padding: 10px;
 		display: flex;
 		flex-wrap: wrap;
+		height: auto;
 		//height: 100%;
 		.game-bet-chat-content {
 			width: 60%;
@@ -262,7 +263,7 @@ $scale-var: 1600 / 2560;
 	{
 		display: flex;
 		flex-wrap: wrap;
-		height: auto;
+		height: calc(100vh - 62px);
 		.game-bet-chat-content {
 			width: 75%;
 			padding-right: 10px;

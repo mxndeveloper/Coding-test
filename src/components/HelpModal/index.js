@@ -37,7 +37,7 @@ const HelpModal = (props) => {
     const { show, onHide, showHelpDetailModal } = props;
     const [searchKey, setSearchKey] = useState('')
     const [displayList, setDisplayList] = useState([])
-    useEffect(async () => {
+    useEffect(() => {
         const filteredData = searchData.filter((el) => {
             //if no input the return the original
             if (searchKey === '') {

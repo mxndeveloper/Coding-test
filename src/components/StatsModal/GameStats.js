@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import ReactApexChart from "react-apexcharts";
+//import ReactApexChart from "react-apexcharts";
 import './index.scss';
 import {nextVersion} from '../../utils/constant'
 

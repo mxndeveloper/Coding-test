@@ -81,7 +81,7 @@ const ComicBookearnings = (props) => {
     "https://ipfs.io/ipfs/QmT7a4eC1VnwPLK7wzF8jFZU5jDpuPi9KqQ8Kq386tpere/";
 
   function encodeLeaf(tokenId, rarity) {
-    const encoded = ethers.utils.solidityKeccak256(
+    const encoded = ethers.solidityPackedKeccak256(
       ["uint256", "uint256"],
       [tokenId, rarity]
     );

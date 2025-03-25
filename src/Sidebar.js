@@ -7,7 +7,7 @@ import {
   CDBSidebarMenu,
   CDBSidebarMenuItem,
 } from "cdbreact";
-import { NavLink, withRouter, useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import {
   AiOutlineDoubleRight,
   AiOutlineDoubleLeft,
@@ -21,13 +21,12 @@ import {
   SiSurveymonkey,
   SiLinktree,
   SiNotion,
-  SiTwitter,
 } from "react-icons/si";
 import { GiReceiveMoney, GiTrophyCup, GiSailboat } from "react-icons/gi";
 import { FiUsers } from "react-icons/fi";
 import { GrDocumentText } from "react-icons/gr";
 import { CgFileDocument } from "react-icons/cg";
-import { FaDove, FaAngleDoubleLeft, FaAngleDoubleRight } from "react-icons/fa";
+import { FaDove, FaAngleDoubleLeft, FaAngleDoubleRight, FaTwitter } from "react-icons/fa";
 import { RiHome2Fill } from "react-icons/ri";
 import { connect } from "react-redux";
 import { useWeb3React } from "@web3-react/core";
@@ -367,7 +366,7 @@ const Sidebar = (props) => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <SiTwitter className="sidebar-foot-btn" />
+                    <FaTwitter className="sidebar-foot-btn" />
                   </a>
 
                   <a
@@ -588,7 +587,7 @@ const Sidebar = (props) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <SiTwitter className="sidebar-foot-btn" />
+                  <FaTwitter className="sidebar-foot-btn" />
                 </a>
 
                 <a
@@ -627,7 +626,7 @@ const mapStateToProps = (state) => ({
   useChainData: state.userData.useChainData,
   currentChainId: state.userData.currentChainId,
 });
-export default withRouter(
+export default 
   connect(mapStateToProps, {
     changeCurrentPage,
     showLoginModal,
@@ -635,5 +634,4 @@ export default withRouter(
     showLeaderboardModal,
     showHelpModal,
     showDailyBonusModal,
-  })(Sidebar)
-);
+  })(Sidebar);
