@@ -45,9 +45,11 @@ axios.defaults.baseURL = serverUrl;
 function App() {
   document.title = "Mooning Monkey"
   const [isMobile, setIsMobile] = useState(false)
-  useEffect(async () => {
-    console.log("~~~~~redraw app")
-    setIsMobile(detectMob());
+  useEffect(() => {
+    const init = async () => {
+      setIsMobile(detectMob());
+    }
+    init()
   }, [])
   const cleareAllInterval = () => {
     

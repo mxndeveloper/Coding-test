@@ -81,47 +81,53 @@ const UserStatsModal = (props) => {
         return dayStr + "/" + monthStr + "/" + yearStr + " " + hourStr + ":" + minuteStr + ":" + secondStr
     }
     useEffect(
-        async () => {
-            if(show) {
-                setUserStats ({
-                    ...userStats,
-                    registeredDate: "2000-01-01 00:00:00",
-                    betAmount: 0,
-                    totalWagered: 0,
-                    netProfit: 0,
-                    profitATH: 0,
-                    profitATL: 0,
-                    avgDailyBet: 0,
-                    avgWeeklyBet: 0,
-                    avgMonthlyBet: 0
-                })
-
-                const statsData = await getUserStats(userName)
-                if(statsData.length > 0) {
+        () => {
+            const InitUserData = async () => {
+                if(show) {
                     setUserStats ({
                         ...userStats,
-                        registeredDate: statsData[0][0],
-                        betAmount: statsData[0][1],
-                        totalWagered: statsData[0][2],
-                        netProfit: statsData[0][3],
-                        profitATH: statsData[0][4],
-                        profitATL: statsData[0][5],
-                        avgDailyBet: statsData[0][6],
-                        avgWeeklyBet: statsData[0][7],
-                        avgMonthlyBet: statsData[0][8]
+                        registeredDate: "2000-01-01 00:00:00",
+                        betAmount: 0,
+                        totalWagered: 0,
+                        netProfit: 0,
+                        profitATH: 0,
+                        profitATL: 0,
+                        avgDailyBet: 0,
+                        avgWeeklyBet: 0,
+                        avgMonthlyBet: 0
                     })
+
+                    const statsData = await getUserStats(userName)
+                    if(statsData.length > 0) {
+                        setUserStats ({
+                            ...userStats,
+                            registeredDate: statsData[0][0],
+                            betAmount: statsData[0][1],
+                            totalWagered: statsData[0][2],
+                            netProfit: statsData[0][3],
+                            profitATH: statsData[0][4],
+                            profitATL: statsData[0][5],
+                            avgDailyBet: statsData[0][6],
+                            avgWeeklyBet: statsData[0][7],
+                            avgMonthlyBet: statsData[0][8]
+                        })
+                    }
                 }
             }
+            InitUserData()
         },
         [show],
     );
     useEffect(
-        async () => {
-            const _chartData = await getMyStatsChartData(MY_STATS_CHART_TYPE.GAME_PLAYED, ChartTimeFrame[0], userName)
-            setChartData({
-                ...chartData,
-                data: _chartData
-            })
+        () => {
+            const InitStatsData = async () => {
+                const _chartData = await getMyStatsChartData(MY_STATS_CHART_TYPE.GAME_PLAYED, ChartTimeFrame[0], userName)
+                setChartData({
+                    ...chartData,
+                    data: _chartData
+                })
+            }
+            InitStatsData()
         },
         [userName],
     );

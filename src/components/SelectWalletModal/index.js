@@ -4,6 +4,7 @@ import { InjectedConnector } from '@web3-react/injected-connector';
 import { WalletConnectConnector } from "@web3-react/walletconnect-connector";
 import './index.scss';
 import { changeNetwork, getCurrentChainID } from '../../utils/interact';
+import { hooks, metaMask } from '../../utils/connectors/metaMask.ts'
 import {connect} from 'react-redux'
 import { useWeb3React } from "@web3-react/core";
 import MetamaskBrowserModal from '../MetamaskBrowserModal';
@@ -75,24 +76,25 @@ const SelectWalletModal = (props) => {
 
     const clickMetamaskBtn = async () => {
         console.log("click metamask btn")
+        metaMask.activate()
         // Check if it is a mobile device and metamask is not installed
-        if(isMobile && window.ethereum === undefined) {
-            setDisplayMetamaskBrowserModal(true)
-            onHide()
-        }
-        else {   
-            const currentWalletChainId = await getCurrentChainID()
-            if(currentWalletChainId.chainId !== "") {
-                const injectedConnector = new InjectedConnector({
-                    supportedChainIds: [parseInt(currentWalletChainId.chainId, 16)]
-                })
-                activate(injectedConnector, async (error) => {
-                    console.log(error);
-                });
-            }
-            setSelectedWallet(WALLETS.METAMASK)
-            onHide()
-        }
+        // if(isMobile && window.ethereum === undefined) {
+        //     setDisplayMetamaskBrowserModal(true)
+        //     onHide()
+        // }
+        // else {   
+        //     const currentWalletChainId = await getCurrentChainID()
+        //     if(currentWalletChainId.chainId !== "") {
+        //         const injectedConnector = new InjectedConnector({
+        //             supportedChainIds: [parseInt(currentWalletChainId.chainId, 16)]
+        //         })
+        //         activate(injectedConnector, async (error) => {
+        //             console.log(error);
+        //         });
+        //     }
+        //     setSelectedWallet(WALLETS.METAMASK)
+        //     onHide()
+        // }
     }
     const resetWalletConnector = (connector) => {
         console.log("resetWalletConnector")

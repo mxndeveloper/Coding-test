@@ -42,17 +42,18 @@ const GameDataController = (props) => {
 
         evtSource.onmessage = (event) => {
             let eventData = JSON.parse(event.data);
+            
             gameValueHandler(eventData)
         }
         currentGameState = GAME_STATE.NONE
         //continueVauleSet()
         getLastResults()
         return () => {
-            console.log("dismounted component!!!")
+            
             mounted = false
             if(evtSource !== null) {
                 evtSource.close()
-                //console.log("event source: ", evtSource)
+                
             }
             if(currentTimeOut !== null) {
                 clearInterval(currentTimeOut)
@@ -74,7 +75,7 @@ const GameDataController = (props) => {
         }
     }, [displayValue])//, gameState, winOnRound, betState, multiplier, maxCredits, betAmount])
     // useEffect(() => {
-    //     console.log("display value: ", displayValue)
+    
     //     currentValue = displayValue
     // }, [displayValue])
     useEffect(() => {
@@ -99,17 +100,18 @@ const GameDataController = (props) => {
     }
     const getAllBetsAync = async () => {
         if(!loadingBetsRequest) {
-            //console.log("bets request!!!")
+            
             loadingBetsRequest = true
             await getAllBets();
             loadingBetsRequest = false
         }
         else {
-            //console.log("loading bets request!!!")
+            
         }
     }
     const valueSetter = () => {
         testValue = testValue + 1
+        
         gameValueHandler({value: testValue, status: "Running"})
     }
 
@@ -173,13 +175,14 @@ const GameDataController = (props) => {
         startGameTimeout = setTimeout(startGame, 6000)
     }
     const connectToSSE = () => {
-        console.log("connect to sse")
+        
         if(evtSource) {
             evtSource.close()
         }
         evtSource = new EventSource(serverUrl+"getGameProgress.php");
         evtSource.onmessage = (event) => {
             let eventData = JSON.parse(event.data);
+            
             gameValueHandler(eventData)
         }
     }
@@ -270,7 +273,7 @@ const GameDataController = (props) => {
                     break;
             }
             if(prevReceivedState !== eventData.status) {
-                console.log("new server state: ", eventData.status)
+                
                 prevReceivedState = eventData.status
             }
         }
